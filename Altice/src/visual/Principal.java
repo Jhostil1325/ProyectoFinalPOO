@@ -1,6 +1,10 @@
 package visual;
 
 import java.awt.BorderLayout;
+import java.io.DataOutputStream;
+import java.io.FileInputStream;
+import java.net.Socket;
+import javax.swing.JButton;
 import java.awt.Color;
 import java.awt.EventQueue;
 import java.awt.Font;
@@ -34,7 +38,7 @@ public class Principal extends JFrame
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 
-	public static void main(String[] args)
+	/*public static void run()
 	{
 		EventQueue.invokeLater(new Runnable()
 		{
@@ -51,7 +55,7 @@ public class Principal extends JFrame
 				}
 			}
 		});
-	}
+	}*/
 
 	public Principal()
 	{
@@ -483,10 +487,28 @@ public class Principal extends JFrame
 		lblBienvenida.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblBienvenida.setBounds(440, 335, 450, 25);
 		panelCentro.add(lblBienvenida);
+		JButton btnRespaldo = new JButton("Realizar Respaldo en Servidor");
+		btnRespaldo.setBackground(new Color(0, 136, 255));
+		btnRespaldo.setForeground(Color.WHITE);
+		btnRespaldo.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnRespaldo.addActionListener(new ActionListener()
+		{
+			public void actionPerformed(ActionEvent e)
+			{
+				enviarRespaldoServidor();
+			}
+		});
+		btnRespaldo.setBounds(485, 385, 290, 38);
+		panelCentro.add(btnRespaldo);
+		if(logueado instanceof Cliente) {
+			btnRespaldo.setVisible(false);
+		}
 	}
 
 	private void guardarDatos()
 	{
+		
+		
 		FileOutputStream archivo;
 		ObjectOutputStream salida;
 		try
@@ -504,6 +526,37 @@ public class Principal extends JFrame
 		catch (IOException e1)
 		{
 			e1.printStackTrace();
+		}
+	}
+	private void enviarRespaldoServidor()
+	{
+		guardarDatos();
+
+		try
+		{
+			Socket sfd = new Socket("127.0.0.1", 7000);
+			FileInputStream lectorArchivo = new FileInputStream("altice.dat");
+			DataOutputStream salidaSocket = new DataOutputStream(sfd.getOutputStream());
+
+			int unByte;
+			while ((unByte = lectorArchivo.read()) != -1)
+			{
+				salidaSocket.write(unByte);
+			}
+			salidaSocket.flush();
+
+			lectorArchivo.close();
+			salidaSocket.close();
+			sfd.close();
+
+			JOptionPane.showMessageDialog(this, "Respaldo enviado y guardado en el servidor correctamente.",
+					"Respaldo Exitoso", JOptionPane.INFORMATION_MESSAGE);
+		}
+		catch (IOException ex)
+		{
+			JOptionPane.showMessageDialog(this,
+					"No se pudo conectar con el servidor de respaldo.\nAseg\u00FArese de que ServidorRespaldo est\u00E9 ejecut\u00E1ndose.",
+					"Error de Conexi\u00F3n", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 }
