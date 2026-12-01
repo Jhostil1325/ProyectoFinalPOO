@@ -69,13 +69,13 @@ public class VentaProducto extends JDialog
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
 
 		JPanel panel = new JPanel();
-		panel.setBackground(new Color(24, 24, 24));
+		panel.setBackground(new Color(159, 163, 169));
 		panel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		panel.setLayout(null);
 		getContentPane().add(panel, BorderLayout.CENTER);
 
 		JLabel lblCedula = new JLabel("C\u00E9dula Cliente:");
-		lblCedula.setForeground(Color.WHITE);
+		lblCedula.setForeground(new Color(23, 23, 24));
 		lblCedula.setBounds(25, 18, 120, 14);
 		panel.add(lblCedula);
 
@@ -98,20 +98,19 @@ public class VentaProducto extends JDialog
 		panel.add(btnBuscar);
 
 		JLabel lblCliente = new JLabel("Cliente:");
-		lblCliente.setForeground(Color.WHITE);
+		lblCliente.setForeground(new Color(23, 23, 24));
 		lblCliente.setBounds(325, 18, 100, 14);
 		panel.add(lblCliente);
 
 		txtCliente = new JTextField();
 		txtCliente.setEditable(false);
-		txtCliente.setBackground(new Color(40, 40, 40));
-		txtCliente.setForeground(new Color(0, 168, 232));
+		txtCliente.setForeground(new Color(0, 82, 130));
 		txtCliente.setFont(new Font("Tahoma", Font.BOLD, 12));
 		txtCliente.setBounds(325, 38, 360, 26);
 		panel.add(txtCliente);
 
 		JLabel lblProd = new JLabel("Producto Disponible:");
-		lblProd.setForeground(Color.WHITE);
+		lblProd.setForeground(new Color(23, 23, 24));
 		lblProd.setBounds(25, 78, 160, 14);
 		panel.add(lblProd);
 
@@ -120,7 +119,7 @@ public class VentaProducto extends JDialog
 		panel.add(cbxProducto);
 
 		JLabel lblCant = new JLabel("Cant.:");
-		lblCant.setForeground(Color.WHITE);
+		lblCant.setForeground(new Color(23, 23, 24));
 		lblCant.setBounds(400, 78, 60, 14);
 		panel.add(lblCant);
 
@@ -167,14 +166,14 @@ public class VentaProducto extends JDialog
 
 		table = new JTable(model);
 		table.getTableHeader().setReorderingAllowed(false);
-		table.getTableHeader().setBackground(new Color(30, 30, 30));
+		table.getTableHeader().setBackground(new Color(57, 61, 66));
 		table.getTableHeader().setForeground(Color.WHITE);
 		JScrollPane scroll = new JScrollPane(table);
 		scroll.setBounds(25, 138, 660, 185);
 		panel.add(scroll);
 
 		JLabel lblSub = new JLabel("Subtotal:");
-		lblSub.setForeground(Color.WHITE);
+		lblSub.setForeground(new Color(23, 23, 24));
 		lblSub.setBounds(25, 338, 100, 14);
 		panel.add(lblSub);
 
@@ -184,7 +183,7 @@ public class VentaProducto extends JDialog
 		panel.add(txtSubtotal);
 
 		JLabel lblItbis = new JLabel("ITBIS (18%):");
-		lblItbis.setForeground(Color.WHITE);
+		lblItbis.setForeground(new Color(23, 23, 24));
 		lblItbis.setBounds(190, 338, 100, 14);
 		panel.add(lblItbis);
 
@@ -194,21 +193,20 @@ public class VentaProducto extends JDialog
 		panel.add(txtItbis);
 
 		JLabel lblTotal = new JLabel("Total a Pagar:");
-		lblTotal.setForeground(new Color(0, 168, 232));
+		lblTotal.setForeground(new Color(0, 82, 130));
 		lblTotal.setFont(new Font("Tahoma", Font.BOLD, 12));
 		lblTotal.setBounds(355, 338, 120, 14);
 		panel.add(lblTotal);
 
 		txtTotal = new JTextField("RD$ 0.00");
 		txtTotal.setEditable(false);
-		txtTotal.setBackground(new Color(40, 40, 40));
-		txtTotal.setForeground(new Color(0, 168, 232));
+		txtTotal.setForeground(new Color(0, 82, 130));
 		txtTotal.setFont(new Font("Tahoma", Font.BOLD, 13));
 		txtTotal.setBounds(355, 358, 155, 26);
 		panel.add(txtTotal);
 
 		JLabel lblMetodo = new JLabel("M\u00E9todo de Pago:");
-		lblMetodo.setForeground(Color.WHITE);
+		lblMetodo.setForeground(new Color(23, 23, 24));
 		lblMetodo.setBounds(530, 338, 120, 14);
 		panel.add(lblMetodo);
 
@@ -220,7 +218,7 @@ public class VentaProducto extends JDialog
 		panel.add(cbxMetodo);
 
 		JLabel lblRecibido = new JLabel("Monto Recibido:");
-		lblRecibido.setForeground(Color.WHITE);
+		lblRecibido.setForeground(new Color(23, 23, 24));
 		lblRecibido.setBounds(25, 398, 130, 14);
 		panel.add(lblRecibido);
 
@@ -236,7 +234,7 @@ public class VentaProducto extends JDialog
 		panel.add(txtRecibido);
 
 		JLabel lblDevuelta = new JLabel("Devuelta:");
-		lblDevuelta.setForeground(Color.WHITE);
+		lblDevuelta.setForeground(new Color(23, 23, 24));
 		lblDevuelta.setBounds(205, 398, 100, 14);
 		panel.add(lblDevuelta);
 

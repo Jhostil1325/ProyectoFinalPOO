@@ -10,6 +10,8 @@ import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.FileNotFoundException;
@@ -25,6 +27,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import logico.Administrativo;
@@ -71,6 +74,7 @@ public class Principal extends JFrame
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1280, 720);
 		setLocationRelativeTo(null);
+		setExtendedState(JFrame.MAXIMIZED_BOTH);
 
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
@@ -458,34 +462,37 @@ public class Principal extends JFrame
 		}
 
 		contentPane = new JPanel();
-		contentPane.setBackground(new Color(18, 18, 18));
+		contentPane.setBackground(new Color(225, 227, 230));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(new BorderLayout(0, 0));
 		setContentPane(contentPane);
 
 		JPanel panelCentro = new JPanel();
-		panelCentro.setBackground(new Color(18, 18, 18));
+		panelCentro.setBackground(new Color(225, 227, 230));
 		panelCentro.setLayout(null);
 		contentPane.add(panelCentro, BorderLayout.CENTER);
 
 		JLabel lblLogo = new JLabel("altice");
-		lblLogo.setForeground(new Color(0, 168, 232));
+		lblLogo.setForeground(new Color(0, 136, 255));
 		lblLogo.setFont(new Font("Tahoma", Font.BOLD, 64));
-		lblLogo.setBounds(520, 210, 250, 75);
+		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblLogo.setBounds(505, 210, 250, 75);
 		panelCentro.add(lblLogo);
 
 		JLabel lblSub = new JLabel("SISTEMA INTEGRAL DE GESTI\u00D3N COMERCIAL Y TELECOMUNICACIONES");
-		lblSub.setForeground(Color.WHITE);
+		lblSub.setForeground(new Color(23, 23, 24));
 		lblSub.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblSub.setBounds(345, 295, 620, 25);
+		lblSub.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSub.setBounds(320, 295, 620, 25);
 		panelCentro.add(lblSub);
 
 		String nombreLog = (logueado != null) ? logueado.getNombre() : "Administrador";
 		String rolLog = (logueado != null) ? Altice.getInstance().obtenerTipoPersona(logueado) : "Admin";
 		JLabel lblBienvenida = new JLabel("Sesi\u00F3n activa: " + nombreLog + "  |  Rol: " + rolLog);
-		lblBienvenida.setForeground(new Color(180, 180, 180));
+		lblBienvenida.setForeground(new Color(57, 61, 66));
 		lblBienvenida.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblBienvenida.setBounds(440, 335, 450, 25);
+		lblBienvenida.setHorizontalAlignment(SwingConstants.CENTER);
+		lblBienvenida.setBounds(405, 335, 450, 25);
 		panelCentro.add(lblBienvenida);
 		JButton btnRespaldo = new JButton("Realizar Respaldo en Servidor");
 		btnRespaldo.setBackground(new Color(0, 136, 255));
@@ -500,6 +507,20 @@ public class Principal extends JFrame
 		});
 		btnRespaldo.setBounds(485, 385, 290, 38);
 		panelCentro.add(btnRespaldo);
+
+		panelCentro.addComponentListener(new ComponentAdapter()
+		{
+			@Override
+			public void componentResized(ComponentEvent e)
+			{
+				int cx = panelCentro.getWidth() / 2;
+				int cy = panelCentro.getHeight() / 2;
+				lblLogo.setBounds(cx - 125, cy - 107, 250, 75);
+				lblSub.setBounds(cx - 310, cy - 22, 620, 25);
+				lblBienvenida.setBounds(cx - 225, cy + 18, 450, 25);
+				btnRespaldo.setBounds(cx - 145, cy + 68, 290, 38);
+			}
+		});
 		if(logueado instanceof Cliente) {
 			btnRespaldo.setVisible(false);
 		}

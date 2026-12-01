@@ -20,7 +20,10 @@ import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
 import logico.Altice;
@@ -72,7 +75,9 @@ public class ListServicio extends JDialog
 		table.getTableHeader().setBackground(new Color(30, 30, 30));
 		table.getTableHeader().setForeground(Color.WHITE);
 		JScrollPane scroll = new JScrollPane(table);
-		scroll.setBorder(new EmptyBorder(10, 15, 5, 15));
+		scroll.setBorder(new CompoundBorder(new EmptyBorder(10, 15, 5, 15),
+				new TitledBorder(new LineBorder(new Color(0, 136, 255), 1), "Servicios registrados", TitledBorder.LEADING,
+						TitledBorder.TOP, new Font("Tahoma", Font.BOLD, 12), new Color(0, 136, 255))));
 		getContentPane().add(scroll, BorderLayout.CENTER);
 
 		JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));

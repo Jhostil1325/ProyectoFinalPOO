@@ -69,13 +69,13 @@ public class Facturacion extends JDialog
 		getContentPane().add(panelHeader, BorderLayout.NORTH);
 
 		JPanel panel = new JPanel();
-		panel.setBackground(new Color(24, 24, 24));
+		panel.setBackground(new Color(159, 163, 169));
 		panel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		panel.setLayout(null);
 		getContentPane().add(panel, BorderLayout.CENTER);
 
 		JLabel lblCedula = new JLabel("C\u00E9dula del Cliente:");
-		lblCedula.setForeground(Color.WHITE);
+		lblCedula.setForeground(new Color(23, 23, 24));
 		lblCedula.setBounds(25, 18, 140, 14);
 		panel.add(lblCedula);
 
@@ -98,20 +98,19 @@ public class Facturacion extends JDialog
 		panel.add(btnBuscar);
 
 		JLabel lblCliente = new JLabel("Cliente:");
-		lblCliente.setForeground(Color.WHITE);
+		lblCliente.setForeground(new Color(23, 23, 24));
 		lblCliente.setBounds(25, 78, 100, 14);
 		panel.add(lblCliente);
 
 		txtCliente = new JTextField();
 		txtCliente.setEditable(false);
-		txtCliente.setBackground(new Color(40, 40, 40));
-		txtCliente.setForeground(new Color(0, 168, 232));
+		txtCliente.setForeground(new Color(0, 82, 130));
 		txtCliente.setFont(new Font("Tahoma", Font.BOLD, 12));
 		txtCliente.setBounds(25, 98, 260, 26);
 		panel.add(txtCliente);
 
 		JLabel lblEstado = new JLabel("Estado Servicio:");
-		lblEstado.setForeground(Color.WHITE);
+		lblEstado.setForeground(new Color(23, 23, 24));
 		lblEstado.setBounds(300, 78, 120, 14);
 		panel.add(lblEstado);
 
@@ -121,7 +120,7 @@ public class Facturacion extends JDialog
 		panel.add(txtEstado);
 
 		JLabel lblDeuda = new JLabel("Deuda Acumulada:");
-		lblDeuda.setForeground(Color.WHITE);
+		lblDeuda.setForeground(new Color(23, 23, 24));
 		lblDeuda.setBounds(465, 78, 130, 14);
 		panel.add(lblDeuda);
 
@@ -144,7 +143,7 @@ public class Facturacion extends JDialog
 
 		table = new JTable(model);
 		table.getTableHeader().setReorderingAllowed(false);
-		table.getTableHeader().setBackground(new Color(30, 30, 30));
+		table.getTableHeader().setBackground(new Color(57, 61, 66));
 		table.getTableHeader().setForeground(Color.WHITE);
 		JScrollPane scroll = new JScrollPane(table);
 		scroll.setBounds(25, 138, 660, 185);
@@ -152,8 +151,8 @@ public class Facturacion extends JDialog
 
 		rdbtnMasAntigua = new JRadioButton("Pagar factura m\u00E1s antigua");
 		rdbtnMasAntigua.setSelected(true);
-		rdbtnMasAntigua.setBackground(new Color(24, 24, 24));
-		rdbtnMasAntigua.setForeground(Color.WHITE);
+		rdbtnMasAntigua.setBackground(new Color(159, 163, 169));
+		rdbtnMasAntigua.setForeground(new Color(23, 23, 24));
 		rdbtnMasAntigua.addActionListener(new ActionListener()
 		{
 			public void actionPerformed(ActionEvent e)
@@ -165,8 +164,8 @@ public class Facturacion extends JDialog
 		panel.add(rdbtnMasAntigua);
 
 		rdbtnTodas = new JRadioButton("Pagar todas las facturas pendientes");
-		rdbtnTodas.setBackground(new Color(24, 24, 24));
-		rdbtnTodas.setForeground(Color.WHITE);
+		rdbtnTodas.setBackground(new Color(159, 163, 169));
+		rdbtnTodas.setForeground(new Color(23, 23, 24));
 		rdbtnTodas.addActionListener(new ActionListener()
 		{
 			public void actionPerformed(ActionEvent e)
@@ -182,7 +181,7 @@ public class Facturacion extends JDialog
 		grupo.add(rdbtnTodas);
 
 		JLabel lblMetodo = new JLabel("M\u00E9todo de Pago:");
-		lblMetodo.setForeground(Color.WHITE);
+		lblMetodo.setForeground(new Color(23, 23, 24));
 		lblMetodo.setBounds(25, 378, 120, 14);
 		panel.add(lblMetodo);
 
@@ -201,21 +200,20 @@ public class Facturacion extends JDialog
 		panel.add(cbxMetodoPago);
 
 		JLabel lblTotalPagar = new JLabel("Total a Pagar:");
-		lblTotalPagar.setForeground(new Color(0, 168, 232));
+		lblTotalPagar.setForeground(new Color(0, 82, 130));
 		lblTotalPagar.setFont(new Font("Tahoma", Font.BOLD, 12));
 		lblTotalPagar.setBounds(195, 378, 120, 14);
 		panel.add(lblTotalPagar);
 
 		txtTotalPagar = new JTextField();
 		txtTotalPagar.setEditable(false);
-		txtTotalPagar.setBackground(new Color(40, 40, 40));
-		txtTotalPagar.setForeground(new Color(0, 168, 232));
+		txtTotalPagar.setForeground(new Color(0, 82, 130));
 		txtTotalPagar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		txtTotalPagar.setBounds(195, 398, 155, 26);
 		panel.add(txtTotalPagar);
 
 		JLabel lblRecibido = new JLabel("Monto Recibido:");
-		lblRecibido.setForeground(Color.WHITE);
+		lblRecibido.setForeground(new Color(23, 23, 24));
 		lblRecibido.setBounds(370, 378, 120, 14);
 		panel.add(lblRecibido);
 
@@ -231,7 +229,7 @@ public class Facturacion extends JDialog
 		panel.add(txtMontoRecibido);
 
 		JLabel lblDevuelta = new JLabel("Devuelta:");
-		lblDevuelta.setForeground(Color.WHITE);
+		lblDevuelta.setForeground(new Color(23, 23, 24));
 		lblDevuelta.setBounds(530, 378, 120, 14);
 		panel.add(lblDevuelta);
 
