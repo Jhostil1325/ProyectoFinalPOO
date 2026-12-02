@@ -1,11 +1,8 @@
 package visual;
 
-import java.awt.BasicStroke;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -18,17 +15,22 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.data.category.DefaultCategoryDataset;
+
 import logico.HiloEstadisticaPagos;
 
 public class EstadisticaPagos extends JDialog
 {
 	private static final long serialVersionUID = 1L;
-	private float montoEfectivo = 0.0f;
-	private float montoTarjeta = 0.0f;
-	private float montoTransferencia = 0.0f;
-
 	private JLabel lblEstado;
 	private JPanel panelGrafico;
+	private DefaultCategoryDataset dataset;
 	private HiloEstadisticaPagos hilo;
 
 	public EstadisticaPagos()
@@ -48,7 +50,7 @@ public class EstadisticaPagos extends JDialog
 		setTitle("Altice - Estad\u00EDstica de Pagos");
 		setModal(true);
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 480, 571);
+		setBounds(100, 100, 540, 571);
 		setLocationRelativeTo(null);
 		setResizable(false);
 		getContentPane().setBackground(new Color(18, 18, 18));
@@ -57,81 +59,22 @@ public class EstadisticaPagos extends JDialog
 		JLabel lblTitulo = new JLabel("ALTICE | INGRESOS POR TIPO DE PAGO");
 		lblTitulo.setForeground(new Color(0, 168, 232));
 		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblTitulo.setBounds(25, 18, 404, 35);
+		lblTitulo.setBounds(25, 18, 450, 35);
 		getContentPane().add(lblTitulo);
 
-		panelGrafico = new JPanel()
-		{
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				super.paintComponent(g);
-				Graphics2D g2 = (Graphics2D) g;
-				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-				String[] etiquetas = { "Efectivo", "Tarjeta", "Transferencia" };
-				Color[] colores = { new Color(0, 168, 232), new Color(46, 204, 113), new Color(155, 89, 182) };
-				float[] valores = { montoEfectivo, montoTarjeta, montoTransferencia };
-
-				float maximo = 0;
-				for (int i = 0; i < valores.length; i++)
-				{
-					if (valores[i] > maximo)
-					{
-						maximo = valores[i];
-					}
-				}
-
-				int baseY = 305;
-				int alturaMax = 225;
-				int anchoBarra = 72;
-				int espacio = 45;
-				int inicioX = 58;
-
-				g2.setColor(new Color(90, 90, 90));
-				g2.setStroke(new BasicStroke(1.5f));
-				g2.drawLine(35, baseY, getWidth() - 35, baseY);
-
-				if (maximo == 0)
-				{
-					g2.setColor(Color.LIGHT_GRAY);
-					g2.setFont(new Font("Tahoma", Font.PLAIN, 13));
-					g2.drawString("Sin pagos registrados", 142, 180);
-				}
-
-				for (int i = 0; i < etiquetas.length; i++)
-				{
-					int x = inicioX + i * (anchoBarra + espacio);
-					int altura = 0;
-					if (maximo > 0)
-					{
-						altura = Math.round((valores[i] / maximo) * alturaMax);
-					}
-
-					g2.setColor(colores[i]);
-					g2.fillRoundRect(x, baseY - altura, anchoBarra, altura, 8, 8);
-
-					g2.setColor(Color.WHITE);
-					g2.setFont(new Font("Tahoma", Font.BOLD, 12));
-					String montoTexto = String.format("RD$%.0f", valores[i]);
-					g2.drawString(montoTexto, x - 2, baseY - altura - 8);
-
-					g2.setFont(new Font("Tahoma", Font.PLAIN, 13));
-					g2.drawString(etiquetas[i], x + 2, baseY + 24);
-				}
-			}
-		};
+		panelGrafico = new JPanel();
 		panelGrafico.setBackground(new Color(28, 28, 28));
 		panelGrafico.setBorder(new LineBorder(new Color(55, 55, 55), 1));
-		panelGrafico.setBounds(25, 55, 424, 365);
+		panelGrafico.setBounds(25, 55, 484, 365);
+		panelGrafico.setLayout(new BorderLayout());
 		getContentPane().add(panelGrafico);
+
+		initGrafico();
 
 		lblEstado = new JLabel("Procesando pagos...");
 		lblEstado.setForeground(new Color(180, 180, 180));
 		lblEstado.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		lblEstado.setBounds(25, 428, 424, 20);
+		lblEstado.setBounds(25, 428, 484, 20);
 		getContentPane().add(lblEstado);
 
 		JButton btnActualizar = new JButton("Actualizar");
@@ -145,7 +88,7 @@ public class EstadisticaPagos extends JDialog
 				iniciarHilo();
 			}
 		});
-		btnActualizar.setBounds(109, 475, 115, 28);
+		btnActualizar.setBounds(140, 475, 115, 28);
 		getContentPane().add(btnActualizar);
 
 		JButton btnCerrar = new JButton("Cerrar");
@@ -161,7 +104,7 @@ public class EstadisticaPagos extends JDialog
 				dispose();
 			}
 		});
-		btnCerrar.setBounds(247, 475, 115, 28);
+		btnCerrar.setBounds(275, 475, 115, 28);
 		getContentPane().add(btnCerrar);
 
 		if (!Beans.isDesignTime())
@@ -170,16 +113,44 @@ public class EstadisticaPagos extends JDialog
 		}
 	}
 
+	private void initGrafico()
+	{
+		dataset = new DefaultCategoryDataset();
+		dataset.setValue(0, "Efectivo", "M\u00E9todos");
+		dataset.setValue(0, "Tarjeta", "M\u00E9todos");
+		dataset.setValue(0, "Transferencia", "M\u00E9todos");
+
+		JFreeChart chart = ChartFactory.createBarChart3D("Ingresos Recaudados", "M\u00E9todo de Pago", "Monto (RD$)",
+				dataset, PlotOrientation.VERTICAL, true, true, false);
+		chart.setBackgroundPaint(new Color(28, 28, 28));
+		chart.getTitle().setPaint(Color.WHITE);
+
+		CategoryPlot p = chart.getCategoryPlot();
+		p.setBackgroundPaint(new Color(38, 38, 38));
+		p.setRangeGridlinePaint(new Color(90, 90, 90));
+		p.getDomainAxis().setLabelPaint(Color.WHITE);
+		p.getDomainAxis().setTickLabelPaint(Color.WHITE);
+		p.getRangeAxis().setLabelPaint(Color.WHITE);
+		p.getRangeAxis().setTickLabelPaint(Color.WHITE);
+
+		BarRenderer renderer = (BarRenderer) p.getRenderer();
+		renderer.setSeriesPaint(0, new Color(0, 168, 232));
+		renderer.setSeriesPaint(1, new Color(46, 204, 113));
+		renderer.setSeriesPaint(2, new Color(155, 89, 182));
+
+		ChartPanel chartPanel = new ChartPanel(chart);
+		panelGrafico.add(chartPanel, BorderLayout.CENTER);
+	}
+
 	private void iniciarHilo()
 	{
 		if (hilo != null)
 		{
 			hilo.detener();
 		}
-		montoEfectivo = 0.0f;
-		montoTarjeta = 0.0f;
-		montoTransferencia = 0.0f;
-		panelGrafico.repaint();
+		dataset.setValue(0, "Efectivo", "M\u00E9todos");
+		dataset.setValue(0, "Tarjeta", "M\u00E9todos");
+		dataset.setValue(0, "Transferencia", "M\u00E9todos");
 
 		hilo = new HiloEstadisticaPagos(this);
 		hilo.start();
@@ -187,9 +158,9 @@ public class EstadisticaPagos extends JDialog
 
 	public void actualizarGrafico(float efectivo, float tarjeta, float transferencia, int procesados, int total)
 	{
-		this.montoEfectivo = efectivo;
-		this.montoTarjeta = tarjeta;
-		this.montoTransferencia = transferencia;
+		dataset.setValue(efectivo, "Efectivo", "M\u00E9todos");
+		dataset.setValue(tarjeta, "Tarjeta", "M\u00E9todos");
+		dataset.setValue(transferencia, "Transferencia", "M\u00E9todos");
 
 		if (total == 0)
 		{
@@ -203,7 +174,5 @@ public class EstadisticaPagos extends JDialog
 		{
 			lblEstado.setText("An\u00E1lisis completado (" + total + " pagos).");
 		}
-
-		panelGrafico.repaint();
 	}
 }

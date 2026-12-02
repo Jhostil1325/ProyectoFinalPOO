@@ -1,10 +1,8 @@
 package visual;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -17,17 +15,21 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.PiePlot3D;
+import org.jfree.data.general.DefaultPieDataset;
+import org.jfree.util.Rotation;
+
 import logico.HiloEstadisticaClientes;
 
 public class EstadisticaClientes extends JDialog
 {
 	private static final long serialVersionUID = 1L;
-	private int cantAlDia = 0;
-	private int cantPendiente = 0;
-	private int cantSuspendido = 0;
-
 	private JLabel lblEstado;
 	private JPanel panelGrafico;
+	private DefaultPieDataset dataset;
 	private HiloEstadisticaClientes hilo;
 
 	public EstadisticaClientes()
@@ -47,7 +49,7 @@ public class EstadisticaClientes extends JDialog
 		setTitle("Altice - Estad\u00EDstica de Clientes");
 		setModal(true);
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 480, 551);
+		setBounds(100, 100, 540, 560);
 		setLocationRelativeTo(null);
 		setResizable(false);
 		getContentPane().setBackground(new Color(18, 18, 18));
@@ -56,80 +58,22 @@ public class EstadisticaClientes extends JDialog
 		JLabel lblTitulo = new JLabel("ALTICE | CLIENTES AL D\u00CDA");
 		lblTitulo.setForeground(new Color(0, 168, 232));
 		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblTitulo.setBounds(25, 18, 404, 35);
+		lblTitulo.setBounds(25, 18, 450, 35);
 		getContentPane().add(lblTitulo);
 
-		panelGrafico = new JPanel()
-		{
-			private static final long serialVersionUID = 1L;
-
-			@Override
-			protected void paintComponent(Graphics g)
-			{
-				super.paintComponent(g);
-				Graphics2D g2 = (Graphics2D) g;
-				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-				String[] etiquetas = { "Clientes al d\u00EDa", "Con factura pendiente", "Suspendidos por deuda" };
-				Color[] colores = { new Color(46, 204, 113), new Color(241, 196, 15), new Color(231, 76, 60) };
-				float[] valores = { cantAlDia, cantPendiente, cantSuspendido };
-				float total = cantAlDia + cantPendiente + cantSuspendido;
-
-				int diametro = 195;
-				int x = (getWidth() - diametro) / 2;
-				int y = 25;
-
-				if (total == 0)
-				{
-					g2.setColor(new Color(70, 70, 70));
-					g2.fillOval(x, y, diametro, diametro);
-					g2.setColor(Color.LIGHT_GRAY);
-					g2.setFont(new Font("Tahoma", Font.PLAIN, 13));
-					g2.drawString("Sin clientes registrados", x + 32, y + 102);
-				}
-				else
-				{
-					int anguloInicio = 90;
-					for (int i = 0; i < valores.length; i++)
-					{
-						int barrido = Math.round((valores[i] / total) * 360.0f);
-						if (i == valores.length - 1 && barrido > 0)
-						{
-							barrido = 360 - (90 - anguloInicio);
-						}
-						if (barrido > 0)
-						{
-							g2.setColor(colores[i]);
-							g2.fillArc(x, y, diametro, diametro, anguloInicio, -barrido);
-							anguloInicio -= barrido;
-						}
-					}
-				}
-
-				int yLeyenda = 255;
-				g2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-				for (int i = 0; i < etiquetas.length; i++)
-				{
-					g2.setColor(colores[i]);
-					g2.fillRoundRect(45, yLeyenda - 12, 15, 15, 4, 4);
-
-					float porcentaje = (total > 0) ? (valores[i] / total) * 100.0f : 0.0f;
-					String texto = etiquetas[i] + ": " + (int) valores[i] + String.format(" (%.1f%%)", porcentaje);
-					g2.setColor(Color.WHITE);
-					g2.drawString(texto, 72, yLeyenda);
-					yLeyenda += 32;
-				}
-			}
-		};
+		panelGrafico = new JPanel();
 		panelGrafico.setBackground(new Color(18, 18, 18));
 		panelGrafico.setBorder(new LineBorder(new Color(55, 55, 55), 1));
-		panelGrafico.setBounds(25, 50, 424, 365);
+		panelGrafico.setBounds(25, 55, 484, 365);
+		panelGrafico.setLayout(new BorderLayout());
 		getContentPane().add(panelGrafico);
+
+		initGrafico();
 
 		lblEstado = new JLabel("Procesando clientes...");
 		lblEstado.setForeground(new Color(180, 180, 180));
 		lblEstado.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		lblEstado.setBounds(25, 428, 424, 20);
+		lblEstado.setBounds(25, 430, 484, 20);
 		getContentPane().add(lblEstado);
 
 		JButton btnActualizar = new JButton("Actualizar");
@@ -143,7 +87,7 @@ public class EstadisticaClientes extends JDialog
 				iniciarHilo();
 			}
 		});
-		btnActualizar.setBounds(115, 458, 115, 28);
+		btnActualizar.setBounds(140, 462, 115, 28);
 		getContentPane().add(btnActualizar);
 
 		JButton btnCerrar = new JButton("Cerrar");
@@ -159,7 +103,7 @@ public class EstadisticaClientes extends JDialog
 				dispose();
 			}
 		});
-		btnCerrar.setBounds(245, 458, 115, 28);
+		btnCerrar.setBounds(275, 462, 115, 28);
 		getContentPane().add(btnCerrar);
 
 		if (!Beans.isDesignTime())
@@ -168,16 +112,41 @@ public class EstadisticaClientes extends JDialog
 		}
 	}
 
+	private void initGrafico()
+	{
+		dataset = new DefaultPieDataset();
+		dataset.setValue("Clientes al d\u00EDa", 0);
+		dataset.setValue("Con factura pendiente", 0);
+		dataset.setValue("Suspendidos por deuda", 0);
+
+		JFreeChart chart = ChartFactory.createPieChart3D("Estado de Cuenta de Clientes", dataset, true, true, false);
+		chart.setBackgroundPaint(new Color(28, 28, 28));
+		chart.getTitle().setPaint(Color.WHITE);
+
+		PiePlot3D plot = (PiePlot3D) chart.getPlot();
+		plot.setBackgroundPaint(new Color(28, 28, 28));
+		plot.setOutlineVisible(false);
+		plot.setDepthFactor(0.35);
+		plot.setStartAngle(290D);
+		plot.setDirection(Rotation.CLOCKWISE);
+		plot.setForegroundAlpha(0.85F);
+		plot.setSectionPaint("Clientes al d\u00EDa", new Color(46, 204, 113));
+		plot.setSectionPaint("Con factura pendiente", new Color(241, 196, 15));
+		plot.setSectionPaint("Suspendidos por deuda", new Color(231, 76, 60));
+
+		ChartPanel chartPanel = new ChartPanel(chart);
+		panelGrafico.add(chartPanel, BorderLayout.CENTER);
+	}
+
 	private void iniciarHilo()
 	{
 		if (hilo != null && hilo.isAlive())
 		{
 			hilo.detener();
 		}
-		cantAlDia = 0;
-		cantPendiente = 0;
-		cantSuspendido = 0;
-		panelGrafico.repaint();
+		dataset.setValue("Clientes al d\u00EDa", 0);
+		dataset.setValue("Con factura pendiente", 0);
+		dataset.setValue("Suspendidos por deuda", 0);
 
 		hilo = new HiloEstadisticaClientes(this);
 		hilo.start();
@@ -185,9 +154,9 @@ public class EstadisticaClientes extends JDialog
 
 	public void actualizarGrafico(int alDia, int pendiente, int suspendido, int procesados, int total)
 	{
-		this.cantAlDia = alDia;
-		this.cantPendiente = pendiente;
-		this.cantSuspendido = suspendido;
+		dataset.setValue("Clientes al d\u00EDa", alDia);
+		dataset.setValue("Con factura pendiente", pendiente);
+		dataset.setValue("Suspendidos por deuda", suspendido);
 
 		if (total == 0)
 		{
@@ -201,7 +170,5 @@ public class EstadisticaClientes extends JDialog
 		{
 			lblEstado.setText("An\u00E1lisis completado (" + total + " clientes).");
 		}
-
-		panelGrafico.repaint();
 	}
 }
