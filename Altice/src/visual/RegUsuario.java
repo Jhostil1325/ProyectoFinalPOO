@@ -109,7 +109,8 @@ public class RegUsuario extends JDialog
 		panel.add(txtConfirmar);
 
 		btnCrear = new JButton("Crear");
-		btnCrear.setForeground(new Color(0, 168, 232));
+		btnCrear.setBackground(new Color(0, 168, 232));
+		btnCrear.setForeground(new Color(255, 255, 255));
 		btnCrear.setFont(new Font("Tahoma", Font.BOLD, 13));
 		btnCrear.setEnabled(false);
 		btnCrear.addActionListener(new ActionListener()

@@ -143,6 +143,8 @@ public class RegContrato extends JDialog
 		panel.add(txtTotal);
 
 		btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setBackground(new Color(0, 162, 232));
+		btnRegistrar.setForeground(new Color(255, 255, 255));
 		btnRegistrar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		btnRegistrar.setEnabled(false);
 		btnRegistrar.addActionListener(new ActionListener()

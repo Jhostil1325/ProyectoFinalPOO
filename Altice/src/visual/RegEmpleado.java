@@ -87,8 +87,8 @@ public class RegEmpleado extends JDialog
 		txtNombre.setBounds(30, 95, 360, 25);
 		panel.add(txtNombre);
 
-		JLabel lblCedula = new JLabel("C\u00E9dula:");
-		lblCedula.setBounds(30, 130, 100, 14);
+		JLabel lblCedula = new JLabel("C\u00E9dula/Pasaporte:");
+		lblCedula.setBounds(30, 130, 150, 14);
 		panel.add(lblCedula);
 
 		txtCedula = new JTextField();
@@ -136,6 +136,8 @@ public class RegEmpleado extends JDialog
 		panel.add(txtExtra);
 
 		JButton btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setBackground(new Color(0, 168, 232));
+		btnRegistrar.setForeground(new Color(255, 255, 255));
 		btnRegistrar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		btnRegistrar.addActionListener(new ActionListener()
 		{

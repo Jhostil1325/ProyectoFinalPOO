@@ -171,6 +171,8 @@ public class RegServicio extends JDialog
 		panelTelefonia.add(chckbxIlimitadas);
 
 		JButton btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setBackground(new Color(0, 168, 232));
+		btnRegistrar.setForeground(new Color(255, 255, 255));
 		btnRegistrar.setFont(new Font("Tahoma", Font.BOLD, 13));
 		btnRegistrar.addActionListener(new ActionListener()
 		{
